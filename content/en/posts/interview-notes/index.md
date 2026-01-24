@@ -1,5 +1,5 @@
 ---
-title: "Cyber Security Interview Notes"
+title: "Security Interview Prep"
 date: 2026-01-24
 categories: [Offensive Security, Cheatsheet, Interview]
 tags: []
