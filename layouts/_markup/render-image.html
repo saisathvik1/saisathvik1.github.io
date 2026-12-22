@@ -3,7 +3,8 @@
 {{- $path := (urls.Parse .Destination).Path -}}
 {{- $img := "" -}}
 {{- if not (urls.Parse .Destination).IsAbs -}}
-  {{- $img = or (.Page.Resources.Get $path) (.Page.CurrentSection.Resources.Get $path) -}}
+  {{- $dir := strings.TrimPrefix .Page.CurrentSection.Path (path.Dir .Page.Path) -}}
+  {{- $img = or (.Page.Resources.Get $path) (.Page.CurrentSection.Resources.Get (strings.TrimPrefix "/" (path.Join $dir $path))) -}}
   {{- if and (not $img) (not (hasPrefix $path "/")) -}}{{- errorf "Image %q not found, used in %s" $path .Page.File.Path -}}{{- end -}}
 {{- end -}}
 {{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}

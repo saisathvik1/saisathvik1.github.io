@@ -4,11 +4,24 @@
   {{- range site.Params.folders }}
   {{- with site.GetPage (printf "/%s" .) }}
   <a class="dir" href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Section }}/</a>
+  {{- /* Folders inside this one, such as tech/interview/, come from the files' paths. */}}
+  {{- $root := .Path }}
+  {{- $dirs := dict }}
+  {{- range .RegularPagesRecursive.ByDate.Reverse }}
+    {{- $d := strings.TrimPrefix "/" (strings.TrimPrefix $root (path.Dir .Path)) | default "." }}
+    {{- $dirs = merge $dirs (dict $d ((index $dirs $d | default slice) | append .)) }}
+  {{- end }}
   <ul>
-    {{- range .RegularPages.ByDate.Reverse }}
-    <li><a href="{{ .RelPermalink }}" title="{{ partial "title.html" . }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ partial "file.html" . }}</a></li>
-    {{- end }}
+    {{- range $d, $pages := $dirs }}{{ if ne $d "." }}
+    <li><span class="sub">{{ $d }}/</span>
+      <ul>{{ range $pages }}{{ template "leaf" (dict "p" . "cur" $) }}{{ end }}</ul>
+    </li>
+    {{- end }}{{ end }}
+    {{- range index $dirs "." }}{{ template "leaf" (dict "p" . "cur" $) }}{{ end }}
   </ul>
   {{- end }}
   {{- end }}
 </nav>
+{{- define "leaf" }}
+<li><a href="{{ .p.RelPermalink }}" title="{{ partial "title.html" .p }}"{{ if eq .p .cur }} aria-current="page"{{ end }}>{{ partial "file.html" .p }}</a></li>
+{{- end }}

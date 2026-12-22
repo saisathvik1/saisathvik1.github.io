@@ -7,7 +7,7 @@
 {{- range site.Params.folders }}
 {{- with site.GetPage (printf "/%s" .) }}
 <h2 class="ln">{{ .Title }}</h2>
-{{- $p := .RegularPages.ByDate.Reverse }}
+{{- $p := .RegularPagesRecursive.ByDate.Reverse }}
 {{- range first 10 $p }}
 {{ partial "row.html" . }}
 {{- end }}

@@ -22,6 +22,7 @@ a{color:inherit;text-underline-offset:3px}h1,h2,h3,h4,h5,h6,p{margin:0}pre,code{
 .side a:hover,.side a[aria-current]{background:var(--sel)}
 .side ul{margin:0;padding:0 0 0 12px;list-style:none}
 .side .root,.side h2{color:var(--hd);font-size:14px;font-weight:700;padding:0 8px;margin:0 0 6px}.side .root:hover{background:none}
+.side .sub{display:block;padding:5px 8px;color:var(--dim)}
 .side .dir{color:var(--dim);margin-top:8px}
 .out{flex-basis:240px}.out .l2{padding-left:20px}.out .l3{padding-left:32px;color:var(--dim)}
 

@@ -4,7 +4,7 @@
 <p class="ln meta">{{ . }}</p>
 {{- end }}
 {{- with .Content }}<div class="md">{{ . }}</div>{{ end }}
-{{- range .RegularPages.ByDate.Reverse }}
+{{- range .RegularPagesRecursive.ByDate.Reverse }}
 {{ partial "row.html" . }}
 {{- end }}
 {{ end }}

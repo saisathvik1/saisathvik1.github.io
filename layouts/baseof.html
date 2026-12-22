@@ -38,7 +38,7 @@
 {{ with site.Params.quote }}<p class="quote small"><span aria-hidden="true">" </span>{{ . }}</p>{{ end }}
 <footer class="st">
   <span class="mode">NORMAL</span>
-  <span class="path">{{ with .File }}{{ if $.IsPage }}{{ $.Section }}/{{ partial "file.html" $ }}{{ else if $.IsHome }}README.md{{ else }}{{ $.Section }}/{{ end }}{{ else }}{{ $t }}{{ end }}</span>
+  <span class="path">{{ with .File }}{{ if $.IsPage }}{{ strings.TrimPrefix "/" (path.Dir $.Path) }}/{{ partial "file.html" $ }}{{ else if $.IsHome }}README.md{{ else }}{{ $.Section }}/{{ end }}{{ else }}{{ $t }}{{ end }}</span>
   {{ with site.Params.quote }}<span class="quote"><span aria-hidden="true">" </span>{{ . }}</span>{{ end }}
   <nav class="soc" aria-label="Social links">
     {{- range site.Params.social }}
