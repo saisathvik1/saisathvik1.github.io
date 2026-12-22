@@ -1,0 +1,3 @@
+<blockquote{{ if eq .Type "alert" }} class="note"{{ end }}>
+{{- if eq .Type "alert" }}<p class="kind">{{ .AlertTitle | default (title .AlertType) }}</p>{{ end }}
+{{ .Text }}</blockquote>

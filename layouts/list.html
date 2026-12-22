@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1 class="ln">{{ .Title }}</h1>
+{{- with .Description }}
+<p class="ln meta">{{ . }}</p>
+{{- end }}
+{{- with .Content }}<div class="md">{{ . }}</div>{{ end }}
+{{- range .RegularPagesRecursive.ByDate.Reverse }}
+{{ partial "row.html" . }}
+{{- end }}
+{{ end }}
