@@ -1,0 +1,14 @@
+{{- /* Finds the image next to the .md file, shrinks big ones, and sets its size. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $path := (urls.Parse .Destination).Path -}}
+{{- $img := "" -}}
+{{- if not (urls.Parse .Destination).IsAbs -}}
+  {{- $img = or (.Page.Resources.Get $path) (.Page.CurrentSection.Resources.Get $path) -}}
+  {{- if and (not $img) (not (hasPrefix $path "/")) -}}{{- errorf "Image %q not found, used in %s" $path .Page.File.Path -}}{{- end -}}
+{{- end -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+  {{- if gt $img.Width 1600 -}}{{- $img = $img.Resize "1600x q82" -}}{{- end -}}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy">
+{{- else -}}
+  <img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ $src }}{{ end }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

@@ -1,99 +1,38 @@
 title = "Sai Sathvik"
-baseURL = 'https://saisathvik1.github.io/'
-
-# This is what goes in <html lang="">
-languageCode = 'en-us'
-
-# This defines how dates are formatted
-defaultContentLanguage = "en-gb"
-
-# Enable Table of contents
-[params]
-  toc = true
-  goToTop = true
-
-# Enable emojis globally
+baseURL = "https://s4thv1k.com/"
+locale = "en-gb"
+timeZone = "America/Los_Angeles"
 enableEmoji = true
-ignoreErrors = ["additional-script-loading-error"]
 
-[module]
-  [[module.imports]]
-    path = "github.com/hugo-sid/hugo-blog-awesome"
+# Date of a post: front matter if set, then a date in the filename
+# (2026-12-21-my-note.md), then the day the file was first committed.
+# (The GitHub workflow sets file times to the first commit date.)
+[frontmatter]
+  date = ["date", ":filename", ":fileModTime"]
 
-[markup]
-  [markup.highlight]
-    noClasses = false
-  [markup.goldmark.renderer]
-    unsafe = true
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 4
-    ordered = false
+[params]
+  description = "Sai Sathvik (s4thv1k) on security, life and things learned along the way."
+  # nord, gruvbox, tokyo, everforest or light. Visitors can switch it themselves.
+  colorscheme = "nord"
+  # Folders shown in the file tree, in this order.
+  folders = ["journal", "tech"]
+  # Shown in the footer of every page. Leave empty to hide it.
+  quote = "Fall seven times, stand up eight."
 
-############################## English language ################################
-[Languages.en-gb]
-  languageName = "English"
-  languageCode = "en-gb"
-  contentDir = "content/en"
-  weight = 1
+[[params.social]]
+  name = "github"
+  url = "https://github.com/saisathvik1"
+[[params.social]]
+  name = "x"
+  url = "https://x.com/s4thv1k"
+[[params.social]]
+  name = "linkedin"
+  url = "https://www.linkedin.com/in/saisathvikruppa/"
+[[params.social]]
+  name = "youtube"
+  url = "https://youtube.com/@SathvikTechtuber"
 
-  [Languages.en-gb.menu]
-  [[Languages.en-gb.menu.main]]
-    pageRef="/"
-    name = 'Home'
-    url = '/'
-    weight = 10
-  [[Languages.en-gb.menu.main]]
-    pageRef="posts"
-    name = 'Posts'
-    url = '/posts/'
-    weight = 20
-  [[Languages.en-gb.menu.main]]
-    pageRef="about"
-    name = 'About'
-    url = '/pages/about/'
-    weight = 30
-
-[Languages.en-gb.params]
-  sitename = "Sai Sathvik"
-  defaultColor = "dark"
-  description = "Insights from my cybersecurity journey—OSCP to real-world pentesting"
-  mainSections = ['posts']
-  toc = true
-  tocOpen = false
-  goToTop = true
-  dateFormat = "2 Jan 2006"
-  rssFeedDescription = "summary"
-
-[Languages.en-gb.params.author]
-  avatar = "me.jpg" # Put your profile picture in assets folder
-  intro = "Sai Sathvik (aka s4thv1k)"
-  name = "Sai Sathvik"
-  description = "Documenting my Cybersecurity journey"
-
-[Languages.en-gb.params.webmanifest]
-  name = "Sai Sathvik"
-  short_name = "Sai Sathvik"
-  start_url = "/"
-  theme_color = "#434648"
-  background_color = "#fff"
-  display = "standalone"
-
-[params.browserconfig]
-  TileColor = "#2d89ef"
-
-[[params.socialIcons]]
-name = "github"
-url = "https://github.com/saisathvik1"
-
-[[params.socialIcons]]
-name = "linkedin"
-url = "https://www.linkedin.com/in/saisathvikruppa/"
-
-[[params.socialIcons]]
-name = "twitter"
-url = "https://x.com/s4thv1k"
-
-[[params.socialIcons]]
-name = "youtube"
-url = "https://youtube.com/@SathvikTechtuber"
+[markup.highlight]
+  noClasses = false
+[markup.goldmark.renderer]
+  unsafe = true

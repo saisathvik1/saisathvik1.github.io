@@ -1,0 +1,14 @@
+<nav class="side tree" aria-label="Files">
+  <a class="root" href="{{ site.Home.RelPermalink }}">~/s4thv1k</a>
+  <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>README.md</a>
+  {{- range site.Params.folders }}
+  {{- with site.GetPage (printf "/%s" .) }}
+  <a class="dir" href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Section }}/</a>
+  <ul>
+    {{- range .RegularPages.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}" title="{{ partial "title.html" . }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ partial "file.html" . }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- end }}
+</nav>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1 class="ln">{{ .Title }}</h1>
+{{- with .Description }}
+<p class="ln meta">{{ . }}</p>
+{{- end }}
+{{- with .Content }}<div class="md">{{ . }}</div>{{ end }}
+{{- if .RegularPages }}
+{{- range .RegularPages.ByDate.Reverse }}
+{{ partial "row.html" . }}
+{{- end }}
+{{- else }}
+{{- range .Pages }}
+<a class="row ln" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><span>{{ len .Pages }}</span></a>
+{{- end }}
+{{- end }}
+{{ end }}

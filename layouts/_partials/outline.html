@@ -1,0 +1,7 @@
+{{- /* Walks headings, skipping empty levels. */ -}}
+{{- $out := slice -}}
+{{- range .headings -}}
+  {{- if and .Title (ne .ID $.skip) (le .Level 3) -}}{{- $out = $out | append (dict "id" .ID "title" .Title "level" .Level) -}}{{- end -}}
+  {{- $out = $out | append (partial "outline.html" (dict "headings" .Headings "skip" $.skip)) -}}
+{{- end -}}
+{{- return $out -}}

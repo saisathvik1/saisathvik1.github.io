@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-c="{{ site.Params.colorscheme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{- $t := partial "title.html" . }}
+{{- $desc := .Description | default (cond .IsPage (.Summary | plainify | htmlUnescape | truncate 160) site.Params.description) | default site.Params.description }}
+<title>{{ if .IsHome }}{{ site.Title }} (s4thv1k){{ else }}{{ $t }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $t }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with resources.Get "me.jpg" }}
+<meta property="og:image" content="{{ .Permalink }}">
+{{- end }}
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const c=localStorage.getItem('colorscheme');if(/^(nord|gruvbox|tokyo|everforest|light)$/.test(c))document.documentElement.dataset.c=c}catch{}</script>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="body">
+{{ partial "tree.html" . }}
+<main class="buf" id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ block "side" . }}{{ end }}
+</div>
+{{ with site.Params.quote }}<p class="quote small"><span aria-hidden="true">" </span>{{ . }}</p>{{ end }}
+<footer class="st">
+  <span class="mode">NORMAL</span>
+  <span class="path">{{ with .File }}{{ if $.IsPage }}{{ $.Section }}/{{ partial "file.html" $ }}{{ else if $.IsHome }}README.md{{ else }}{{ $.Section }}/{{ end }}{{ else }}{{ $t }}{{ end }}</span>
+  {{ with site.Params.quote }}<span class="quote"><span aria-hidden="true">" </span>{{ . }}</span>{{ end }}
+  <nav class="soc" aria-label="Social links">
+    {{- range site.Params.social }}
+    <a href="{{ .url }}" rel="me" title="{{ .name }}" aria-label="{{ .name }}">{{ with resources.Get (printf "social/%s.svg" .name) }}{{ .Content | safeHTML }}{{ else }}{{ .name }}{{ end }}</a>
+    {{- end }}
+    <a href="/index.xml" title="rss" aria-label="RSS feed">{{ (resources.Get "social/rss.svg").Content | safeHTML }}</a>
+  </nav>
+  <label for="colorscheme">:colorscheme
+    <select id="colorscheme"><option value="nord">nord</option><option value="gruvbox">gruvbox</option><option value="tokyo">tokyonight</option><option value="everforest">everforest</option><option value="light">light</option></select>
+  </label>
+</footer>
+<script>{
+const s=document.getElementById('colorscheme'),r=document.documentElement;
+s.value=r.dataset.c;
+s.addEventListener('change',()=>{r.dataset.c=s.value;try{localStorage.setItem('colorscheme',s.value)}catch{}});
+for(const p of document.querySelectorAll('.md pre')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='yank';
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);b.textContent='yanked'}catch{b.textContent='failed'}setTimeout(()=>b.textContent='yank',1500)});
+const w=document.createElement('div');w.className='code';p.replaceWith(w);w.append(p,b)}
+}</script>
+</body>
+</html>

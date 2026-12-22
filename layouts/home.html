@@ -1,0 +1,20 @@
+{{ define "main" }}
+<h1 class="ln">{{ .Title }}</h1>
+<div class="md">{{ .Content }}</div>
+
+{{- /* Phones only: wider screens list the posts in the sidebar. */}}
+<div class="phone">
+{{- range site.Params.folders }}
+{{- with site.GetPage (printf "/%s" .) }}
+<h2 class="ln">{{ .Title }}</h2>
+{{- $p := .RegularPages.ByDate.Reverse }}
+{{- range first 10 $p }}
+{{ partial "row.html" . }}
+{{- end }}
+{{- if gt (len $p) 10 }}
+<p class="ln"><a href="{{ .RelPermalink }}">all {{ len $p }} {{ .Section }}</a></p>
+{{- end }}
+{{- end }}
+{{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+{{- /* Title: front matter, else a "# Heading" on the first line, else the file name. */ -}}
+{{- $t := .Title -}}
+{{- if and .IsPage (not .Title) -}}
+  {{- with findRESubmatch `^\s*#[ \t]+([^\r\n]+)` .RawContent 1 -}}
+    {{- $t = index . 0 1 | $.RenderString | plainify | htmlUnescape -}}
+  {{- else -}}
+    {{- $t = replace .File.ContentBaseName "-" " " | humanize -}}
+  {{- end -}}
+{{- end -}}
+{{- return $t -}}

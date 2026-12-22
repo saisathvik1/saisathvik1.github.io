@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article>
+<h1 class="ln">{{ partial "title.html" . }}</h1>
+<p class="ln meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>, {{ .ReadingTime }} min read
+{{- range .GetTerms "categories" }}, <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+<div class="md">{{ partial "body.html" . }}</div>
+</article>
+{{ end }}
+{{ define "side" }}
+{{- $skip := "" }}
+{{- if not .Title }}{{ with findRESubmatch `^\s*<h1[^>]*id="?([^">]+)"?` .Content 1 }}{{ $skip = index . 0 1 }}{{ end }}{{ end }}
+{{- $h := partial "outline.html" (dict "headings" .Fragments.Headings "skip" $skip) }}
+{{- if and (ne .Params.toc false) (ge (len $h) 3) }}
+<nav class="side out" aria-label="Outline">
+  <h2>Outline</h2>
+  {{- range $h }}
+  <a class="l{{ .level }}" href="#{{ .id }}">{{ .title | safeHTML }}</a>
+  {{- end }}
+</nav>
+{{- end }}
+{{ end }}
