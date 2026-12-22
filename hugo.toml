@@ -3,6 +3,7 @@ baseURL = "https://s4thv1k.com/"
 locale = "en-gb"
 timeZone = "America/Los_Angeles"
 enableEmoji = true
+disableKinds = ["taxonomy", "term"] # no tag or category pages
 
 # Date of a post: front matter if set, then a date in the filename
 # (2026-12-21-my-note.md), then the day the file was first committed.

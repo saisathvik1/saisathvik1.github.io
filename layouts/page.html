@@ -1,8 +1,7 @@
 {{ define "main" }}
 <article>
 <h1 class="ln">{{ partial "title.html" . }}</h1>
-<p class="ln meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>, {{ .ReadingTime }} min read
-{{- range .GetTerms "categories" }}, <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+<p class="ln meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>, {{ .ReadingTime }} min read</p>
 <div class="md">{{ partial "body.html" . }}</div>
 </article>
 {{ end }}

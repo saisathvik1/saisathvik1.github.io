@@ -1,10 +1,7 @@
 ---
-title: "Security Interview Prep"
+title: "Security Interview Prep - Cryptography"
 aliases: [/posts/interview-notes/]
 date: 2026-01-24
-categories: [Offensive Security, Cheatsheet, Interview]
-tags: []
-description: 
 ---
 
 # Cryptography

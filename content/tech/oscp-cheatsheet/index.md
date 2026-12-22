@@ -2,8 +2,6 @@
 title: "OSCP Cheatsheet"
 aliases: [/posts/oscp-cheatsheet/]
 date: 2024-08-21
-categories: [Certifications, Offensive Security, Cheatsheet]
-tags: []
 description: A concise OSCP cheatsheet offering essential tools, techniques, and commands for efficient penetration testing, privilege escalation, and exploitation.
 ---
 **Prepared as part of my OSCP Preparation.**
