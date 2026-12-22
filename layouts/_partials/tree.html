@@ -13,15 +13,23 @@
   {{- end }}
   <ul>
     {{- range $d, $pages := $dirs }}{{ if ne $d "." }}
-    <li><span class="sub">{{ $d }}/</span>
+    {{- $open := false }}{{ range $pages }}{{ if eq . $ }}{{ $open = true }}{{ end }}{{ end }}
+    <li><details data-dir="{{ $root }}/{{ $d }}"{{ if $open }} open{{ end }}><summary>{{ $d }}/</summary>
       <ul>{{ range $pages }}{{ template "leaf" (dict "p" . "cur" $) }}{{ end }}</ul>
-    </li>
+    </details></li>
     {{- end }}{{ end }}
     {{- range index $dirs "." }}{{ template "leaf" (dict "p" . "cur" $) }}{{ end }}
   </ul>
   {{- end }}
   {{- end }}
 </nav>
+<script>{
+/* Remember which folders are open while browsing. Runs here so nothing jumps. */
+const k='open-folders';let o={};try{o=JSON.parse(sessionStorage.getItem(k))||{}}catch{}
+for(const d of document.querySelectorAll('.tree details')){const n=d.dataset.dir;
+if(o[n]&&!d.open)d.open=true;
+d.querySelector('summary').addEventListener('click',()=>{o[n]=!d.open;try{sessionStorage.setItem(k,JSON.stringify(o))}catch{}})}
+}</script>
 {{- define "leaf" }}
 <li><a href="{{ .p.RelPermalink }}" title="{{ partial "title.html" .p }}"{{ if eq .p .cur }} aria-current="page"{{ end }}>{{ partial "file.html" .p }}</a></li>
 {{- end }}
